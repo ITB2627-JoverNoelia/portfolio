@@ -79,7 +79,7 @@ function openWithSurge(e, url, lineIndex) {
   }, 600);
 }
 
-// 5. Live Local Time Clock (Barcelona CET)
+// 5. Live Local Time Clock
 function updateClock() {
   const el = document.getElementById('utc-clock');
   if (!el) return;
@@ -89,7 +89,7 @@ function updateClock() {
 setInterval(updateClock, 1000);
 window.addEventListener('DOMContentLoaded', updateClock);
 
-// 6. Language Switcher (EN / ES / IT)
+// 6. Full Multi-Page Language Switcher (EN / ES / IT)
 const i18n = {
   en: {
     nav: ['Command Center', 'All Projects', 'File 01', 'File 02'],
@@ -103,7 +103,8 @@ const i18n = {
     openBtn: 'Open File →',
     logTitle: 'Live SOC Log',
     contactTitle: 'Encrypted Contact (POST)',
-    sendBtn: 'Send via POST →'
+    sendBtn: 'Send via POST →',
+    backBtn: '← Back to Command Center'
   },
   es: {
     nav: ['Centro de Mando', 'Todos los Proyectos', 'Expediente 01', 'Expediente 02'],
@@ -117,7 +118,8 @@ const i18n = {
     openBtn: 'Abrir Expediente →',
     logTitle: 'Log SOC en Vivo',
     contactTitle: 'Contacto Cifrado (POST)',
-    sendBtn: 'Enviar por POST →'
+    sendBtn: 'Enviar por POST →',
+    backBtn: '← Volver al Centro de Mando'
   },
   it: {
     nav: ['Centro di Comando', 'Tutti i Progetti', 'Fascicolo 01', 'Fascicolo 02'],
@@ -131,7 +133,8 @@ const i18n = {
     openBtn: 'Apri Fascicolo →',
     logTitle: 'Log SOC in Diretta',
     contactTitle: 'Contatto Cifrato (POST)',
-    sendBtn: 'Invia via POST →'
+    sendBtn: 'Invia via POST →',
+    backBtn: '← Torna al Centro di Comando'
   }
 };
 
@@ -145,11 +148,12 @@ function setLang(lang, btn) {
   document.querySelectorAll('header nav a').forEach((a, i) => { if (d.nav[i]) a.textContent = d.nav[i]; });
   const t = document.getElementById('hero-title'); if (t) t.textContent = d.title;
   const s = document.getElementById('hero-sub'); if (s) s.textContent = d.sub;
-  const h2s = document.querySelectorAll('main h2');
-  if (h2s[0] && t) h2s[0].textContent = d.featTitle;
-  if (h2s[1]) h2s[1].textContent = d.logTitle;
-  if (h2s[2]) h2s[2].textContent = d.contactTitle;
+
   if (t) {
+    const h2s = document.querySelectorAll('main h2');
+    if (h2s[0]) h2s[0].textContent = d.featTitle;
+    if (h2s[1]) h2s[1].textContent = d.logTitle;
+    if (h2s[2]) h2s[2].textContent = d.contactTitle;
     const folders = document.querySelectorAll('.folder');
     if (folders[0]) {
       folders[0].querySelector('h3').textContent = d.f1Title;
@@ -161,20 +165,27 @@ function setLang(lang, btn) {
       folders[1].querySelector('p').textContent = d.f2Desc;
       folders[1].querySelector('.btn').textContent = d.openBtn;
     }
-  }
-  const sb = document.querySelector('form button[type="submit"]');
-  if (sb) sb.textContent = d.sendBtn;
-
-  // Subpages translation
-  const p = window.location.pathname;
-  const h1 = document.querySelector('main h1');
-  if (!t && h1) {
-    if (p.includes('proyecto1')) {
+    const sb = document.querySelector('form button[type="submit"]');
+    if (sb) sb.textContent = d.sendBtn;
+  } else {
+    const p = window.location.pathname;
+    const h1 = document.querySelector('main h1');
+    const lead = document.querySelector('main section p');
+    const h2 = document.querySelector('main h2');
+    document.querySelectorAll('main a.btn').forEach(a => {
+      if (a.getAttribute('href') === 'index.html') a.textContent = d.backBtn;
+    });
+    if (p.includes('proyecto1') && h1) {
       h1.textContent = lang === 'es' ? 'Analizador de Incidencias y Pipeline XML (TA04)' : lang === 'it' ? 'Analizzatore di Incidenti e Pipeline XML (TA04)' : 'Incident Analyzer & XML Pipeline (TA04)';
-    } else if (p.includes('proyecto2')) {
+      if (lead) lead.textContent = lang === 'es' ? 'Proyecto real de Llenguatge de Marques (MDS): filtra incidencias válidas y corruptas desde CSV/JSON/XML y genera un panel web.' : lang === 'it' ? 'Progetto reale di Markup Languages (MDS): filtra incidenti validi e corrotti da CSV/JSON/XML e genera una dashboard web.' : 'Real project developed for Markup Languages (MDS): separates valid vs corrupted records from CSV/JSON/XML and serves a live web dashboard.';
+      if (h2) h2.textContent = lang === 'es' ? 'Probar una Línea de Log' : lang === 'it' ? 'Testa una Riga di Log' : 'Test a Log Line';
+    } else if (p.includes('proyecto2') && h1) {
       h1.textContent = lang === 'es' ? 'Red Segura de 3 Routers y ACLs' : lang === 'it' ? 'Rete Sicura a 3 Router e ACL' : 'Hardened 3-Router Network & ACLs';
-    } else if (p.includes('proyectos')) {
+      if (lead) lead.textContent = lang === 'es' ? 'Diseñada en Cisco Packet Tracer: red segmentada con 3 routers, enlaces serie, rutas estáticas y listas de control de acceso (ACL).' : lang === 'it' ? 'Progettata in Cisco Packet Tracer: rete segmentata con 3 router, link seriali, routing statico e Access Control List (ACL).' : 'Designed and deployed in Cisco Packet Tracer: segmented corporate network with 3 routers, serial links, static routing, and ACLs.';
+      if (h2) h2.textContent = lang === 'es' ? 'Probar Acceso de Paquetes' : lang === 'it' ? 'Testa Accesso Pacchetti' : 'Test Packet Access';
+    } else if (p.includes('proyectos') && h1) {
       h1.textContent = lang === 'es' ? 'Todas las Operaciones y Proyectos' : lang === 'it' ? 'Tutte le Operazioni e Progetti' : 'All Operations & Projects';
+      if (lead) lead.textContent = lang === 'es' ? 'Filtra por categoría usando JavaScript:' : lang === 'it' ? 'Filtra per categoria con JavaScript:' : 'Filter by domain using JavaScript:';
     }
   }
 }
