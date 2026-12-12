@@ -21,28 +21,55 @@
 
   <main>
     <section class="card">
-      <span class="tag">// DECLASSIFIED FILE 01</span>
-      <h1>Incident Log Analyzer (Python &amp; XML)</h1>
-      <p>Developed for <strong>Markup Languages (MDS)</strong> to automate filtering, validation, and conversion of technical incident logs from CSV/JSON into structured XML reports.</p>
+      <span class="tag">// DECLASSIFIED FILE 01 · TA04 MDS</span>
+      <h1>Incident Analyzer &amp; XML Pipeline (TA04)</h1>
+      <p>Real project developed for <strong>Markup Languages (MDS)</strong>: <code>analitzar_incidencies.py</code> reads raw incident data (<code>incidencies.csv</code>, <code>.json</code>, <code>.xml</code>), separates valid records into <code>incidencies_filtrades.xml</code> and corrupted ones into <code>incidencies_descartades.xml</code>, and serves a live dashboard via <code>interfaz_web_pro.py</code>.</p>
       <div class="projects-grid" style="margin-top: 18px;">
         <article class="folder">
           <h3>Tech Stack</h3>
-          <p>Python 3.13, XML, JSON, CSV, HTML/CSS.</p>
+          <p>Python 3.13, XML, JSON, CSV, <code>interfaz_web_pro.py</code>.</p>
+          <a href="https://github.com/ITB2627-VallejoSantiago/ta04-g3-VallejoSantiago-NoeliaJover-1ASIXBc" target="_blank" class="btn">View TA04 on GitHub ↗</a>
         </article>
         <article class="folder">
           <h3>Key Impact</h3>
-          <p>Automatic detection of corrupted records and instant generation of audit-ready web reports.</p>
+          <p>Automated data validation, zero manual filtering, and instant web visualization of filtered vs. discarded incidents.</p>
         </article>
       </div>
+    </section>
+
+    <section class="card">
+      <span class="tag">// INTERACTIVE DEMO · LIVE LOG SCANNER</span>
+      <h2>Test a Log Line</h2>
+      <div class="filter-bar">
+        <button class="filter-btn" onclick="scanLog('CRITICAL: Unauthorized SSH root login from 185.220.101.4')">Test Critical</button>
+        <button class="filter-btn" onclick="scanLog('WARNING: High CPU usage on node SRV-02 (88%)')">Test Warning</button>
+        <button class="filter-btn" onclick="scanLog('OK: Daily backup completed with 0 errors')">Test OK</button>
+      </div>
+      <div id="log-result" class="log-box" style="min-height: 70px;">[READY] Click a sample log above to classify it...</div>
       <a href="index.html" class="btn">← Back to Command Center</a>
     </section>
   </main>
 
   <footer>
-    © 2026 Noelia Jover Mejías · 1r ASIX Cybersecurity (ITB) |
+    © 2026 Noelia Jover Mejías · ASIX Cybersecurity � ITB |
     <a href="https://github.com/ITB2627-JoverNoelia" target="_blank">GitHub</a>
     <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
   </footer>
   <script src="script.js"></script>
+  <script>
+    function scanLog(line) {
+      const out = document.getElementById('log-result');
+      if (line.includes('CRITICAL')) {
+        out.style.color = '#ef4444';
+        out.textContent = `🚨 [ALERT - HIGH SEVERITY] ${line} -> Action: Isolate host & block IP.`;
+      } else if (line.includes('WARNING')) {
+        out.style.color = '#f59e0b';
+        out.textContent = `⚠️ [WARNING - MEDIUM] ${line} -> Action: Monitor resource usage.`;
+      } else {
+        out.style.color = '#00ff41';
+        out.textContent = `✅ [OK - NORMAL] ${line} -> Action: Logged to archive.`;
+      }
+    }
+  </script>
 </body>
 </html>

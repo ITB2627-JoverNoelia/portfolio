@@ -34,15 +34,65 @@
           <p>Strict IP and port-level traffic filtering enforcing the principle of least privilege.</p>
         </article>
       </div>
+    </section>
+
+    <section class="card">
+      <span class="tag">// INTERACTIVE DEMO · ACL FIREWALL SIMULATOR</span>
+      <h2>Test Packet Access</h2>
+      <div class="bottom-grid">
+        <div>
+          <label for="src-pc" style="display:block; margin-bottom:6px; font-family:monospace;">SOURCE HOST</label>
+          <select id="src-pc" style="width:100%; padding:10px; background:#050604; color:#e2f5e5; border:1px solid var(--border);">
+            <option value="PC1">PC1 (192.168.1.1 · Switch 1)</option>
+            <option value="PC2">PC2 (192.168.2.1 · Switch 2)</option>
+            <option value="PC3">PC3 (192.168.3.1 · Switch 3)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dst-svc" style="display:block; margin-bottom:6px; font-family:monospace;">TARGET SERVICE</label>
+          <select id="dst-svc" style="width:100%; padding:10px; background:#050604; color:#e2f5e5; border:1px solid var(--border);">
+            <option value="TELNET">Telnet to R1 (192.168.1.254)</option>
+            <option value="HTTP">Web Server HTTP (Port 80)</option>
+            <option value="FTP">FTP Server (Port 21)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="testACL()" style="margin-top:14px;">Run ACL Check →</button>
+      <div id="acl-result" class="log-box" style="min-height:60px; margin-top:14px;">[READY] Select a host and service to test firewall rules...</div>
       <a href="index.html" class="btn">← Back to Command Center</a>
     </section>
   </main>
 
   <footer>
-    © 2026 Noelia Jover Mejías · 1r ASIX Cybersecurity (ITB) |
+    © 2026 Noelia Jover Mejías · ASIX Cybersecurity � ITB |
     <a href="https://github.com/ITB2627-JoverNoelia" target="_blank">GitHub</a>
     <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
   </footer>
   <script src="script.js"></script>
+  <script>
+    function testACL() {
+      const pc = document.getElementById('src-pc').value;
+      const svc = document.getElementById('dst-svc').value;
+      const out = document.getElementById('acl-result');
+      let ok = false;
+      let rule = '';
+
+      if (svc === 'TELNET') {
+        ok = (pc === 'PC3');
+        rule = 'ACL 1 (Standard on R1 vty): permit host 192.168.3.1';
+      } else if (svc === 'HTTP') {
+        ok = (pc === 'PC1' || pc === 'PC3');
+        rule = 'ACL 100 (Extended on R3 g0/0 out): permit tcp 192.168.1.0/24 host 192.168.3.2 eq 80';
+      } else if (svc === 'FTP') {
+        ok = (pc === 'PC1' || pc === 'PC3');
+        rule = 'ACL 100 (Extended on R3 g0/0 out): permit tcp host 192.168.1.1 host 192.168.3.2 eq 21';
+      }
+
+      out.style.color = ok ? '#00ff41' : '#ef4444';
+      out.textContent = ok
+        ? `✅ PERMIT: ${pc} -> ${svc} | Matched: ${rule}`
+        : `❌ DENY: ${pc} -> ${svc} | Blocked by: ${rule}`;
+    }
+  </script>
 </body>
 </html>

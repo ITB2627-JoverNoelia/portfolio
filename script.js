@@ -78,3 +78,108 @@ function openWithSurge(e, url, lineIndex) {
     window.location.href = url;
   }, 600);
 }
+
+// 5. Live Local Time Clock (Barcelona CET)
+function updateClock() {
+  const el = document.getElementById('utc-clock');
+  if (!el) return;
+  const now = new Date();
+  el.textContent = 'LOCAL ' + now.toLocaleTimeString('en-GB', { hour12: false });
+}
+setInterval(updateClock, 1000);
+window.addEventListener('DOMContentLoaded', updateClock);
+
+// 6. Language Switcher (EN / ES / IT)
+const i18n = {
+  en: {
+    nav: ['Command Center', 'All Projects', 'File 01', 'File 02'],
+    title: 'Cybersecurity & GRC Command Center',
+    sub: 'Welcome to my operational portfolio.',
+    featTitle: 'Featured Operations',
+    f1Title: 'FILE 01 // Incident Log Analyzer',
+    f1Desc: 'Python pipeline that parses CSV/JSON/XML incident logs and generates structured audit reports.',
+    f2Title: 'FILE 02 // Hardened 3-Router Network',
+    f2Desc: 'Segmented Cisco topology using static routing, serial links, and Standard/Extended ACLs.',
+    openBtn: 'Open File →',
+    logTitle: 'Live SOC Log',
+    contactTitle: 'Encrypted Contact (POST)',
+    sendBtn: 'Send via POST →'
+  },
+  es: {
+    nav: ['Centro de Mando', 'Todos los Proyectos', 'Expediente 01', 'Expediente 02'],
+    title: 'Centro de Mando · Ciberseguridad y GRC',
+    sub: 'Bienvenido a mi portfolio operativo.',
+    featTitle: 'Operaciones Destacadas',
+    f1Title: 'EXPEDIENTE 01 // Analizador de Incidencias',
+    f1Desc: 'Pipeline en Python que procesa logs CSV/JSON/XML y genera informes de auditoría.',
+    f2Title: 'EXPEDIENTE 02 // Red Segura 3 Routers',
+    f2Desc: 'Topología Cisco segmentada con rutas estáticas, enlaces serie y ACLs.',
+    openBtn: 'Abrir Expediente →',
+    logTitle: 'Log SOC en Vivo',
+    contactTitle: 'Contacto Cifrado (POST)',
+    sendBtn: 'Enviar por POST →'
+  },
+  it: {
+    nav: ['Centro di Comando', 'Tutti i Progetti', 'Fascicolo 01', 'Fascicolo 02'],
+    title: 'Centro di Comando · Cybersecurity e GRC',
+    sub: 'Benvenuto nel mio portfolio operativo.',
+    featTitle: 'Operazioni in Evidenza',
+    f1Title: 'FASCICOLO 01 // Analizzatore di Incidenti',
+    f1Desc: 'Pipeline Python che elabora log CSV/JSON/XML e genera report di audit.',
+    f2Title: 'FASCICOLO 02 // Rete Sicura 3 Router',
+    f2Desc: 'Topologia Cisco segmentata con routing statico, link seriali e ACL.',
+    openBtn: 'Apri Fascicolo →',
+    logTitle: 'Log SOC in Diretta',
+    contactTitle: 'Contatto Cifrato (POST)',
+    sendBtn: 'Invia via POST →'
+  }
+};
+
+function setLang(lang, btn) {
+  localStorage.setItem('soc_lang', lang);
+  document.querySelectorAll('header .filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+  });
+  const d = i18n[lang];
+  if (!d) return;
+  document.querySelectorAll('header nav a').forEach((a, i) => { if (d.nav[i]) a.textContent = d.nav[i]; });
+  const t = document.getElementById('hero-title'); if (t) t.textContent = d.title;
+  const s = document.getElementById('hero-sub'); if (s) s.textContent = d.sub;
+  const h2s = document.querySelectorAll('main h2');
+  if (h2s[0] && t) h2s[0].textContent = d.featTitle;
+  if (h2s[1]) h2s[1].textContent = d.logTitle;
+  if (h2s[2]) h2s[2].textContent = d.contactTitle;
+  if (t) {
+    const folders = document.querySelectorAll('.folder');
+    if (folders[0]) {
+      folders[0].querySelector('h3').textContent = d.f1Title;
+      folders[0].querySelector('p').textContent = d.f1Desc;
+      folders[0].querySelector('.btn').textContent = d.openBtn;
+    }
+    if (folders[1]) {
+      folders[1].querySelector('h3').textContent = d.f2Title;
+      folders[1].querySelector('p').textContent = d.f2Desc;
+      folders[1].querySelector('.btn').textContent = d.openBtn;
+    }
+  }
+  const sb = document.querySelector('form button[type="submit"]');
+  if (sb) sb.textContent = d.sendBtn;
+
+  // Subpages translation
+  const p = window.location.pathname;
+  const h1 = document.querySelector('main h1');
+  if (!t && h1) {
+    if (p.includes('proyecto1')) {
+      h1.textContent = lang === 'es' ? 'Analizador de Incidencias y Pipeline XML (TA04)' : lang === 'it' ? 'Analizzatore di Incidenti e Pipeline XML (TA04)' : 'Incident Analyzer & XML Pipeline (TA04)';
+    } else if (p.includes('proyecto2')) {
+      h1.textContent = lang === 'es' ? 'Red Segura de 3 Routers y ACLs' : lang === 'it' ? 'Rete Sicura a 3 Router e ACL' : 'Hardened 3-Router Network & ACLs';
+    } else if (p.includes('proyectos')) {
+      h1.textContent = lang === 'es' ? 'Todas las Operaciones y Proyectos' : lang === 'it' ? 'Tutte le Operazioni e Progetti' : 'All Operations & Projects';
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('soc_lang');
+  if (saved && i18n[saved]) setLang(saved, null);
+});

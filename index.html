@@ -18,10 +18,16 @@
       <a href="proyecto2.html">File 02</a>
     </nav>
     <button id="attack-btn" class="btn-attack" onclick="toggleAttack()">SIMULATE BREACH</button>
+    <div style="display:flex; gap:4px;">
+      <button class="filter-btn active" onclick="setLang('en', this)">EN</button>
+      <button class="filter-btn" onclick="setLang('es', this)">ES</button>
+      <button class="filter-btn" onclick="setLang('it', this)">IT</button>
+    </div>
   </header>
 
   <div class="status-bar">
-    <span>OPERATOR: <strong>Noelia Jover · 1r ASIX Cybersecurity (ITB)</strong></span>
+    <span>OPERATOR: <strong>Noelia Jover · ASIX Cybersecurity · ITB</strong></span>
+    <span id="utc-clock">UTC --:--:--</span>
     <span id="sys-status" class="status-pill">[OK] SYSTEM SECURE · 0 VULNERABILITIES</span>
   </div>
 
@@ -29,8 +35,8 @@
     <section class="card hero-full">
       <div class="breach-banner">⚠️ SYSTEM HACKED // UNAUTHORIZED INTRUSION DETECTED — REDCON 1 ⚠️</div>
       <span class="tag">// 01. OPERATOR PROFILE &amp; NETWORK MAP</span>
-      <h1>Cybersecurity &amp; GRC Command Center</h1>
-      <p>Welcome to my operational portfolio.</p>
+      <h1 id="hero-title">Cybersecurity &amp; GRC Command Center</h1>
+      <p id="hero-sub">Welcome to my operational portfolio.</p>
 
       <div class="node-map">
         <a href="index.html" class="node"><span>[00]</span>PROFILE</a>
@@ -88,7 +94,7 @@
   </main>
 
   <footer>
-    © 2026 Noelia Jover Mejías · 1r ASIX Cybersecurity (ITB) |
+    © 2026 Noelia Jover Mejías · ASIX Cybersecurity · ITB |
     <a href="https://github.com/ITB2627-JoverNoelia" target="_blank">GitHub</a>
     <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
   </footer>
