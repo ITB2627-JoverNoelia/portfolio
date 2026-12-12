@@ -179,13 +179,26 @@ function setLang(lang, btn) {
       h1.textContent = lang === 'es' ? 'Analizador de Incidencias y Pipeline XML (TA04)' : lang === 'it' ? 'Analizzatore di Incidenti e Pipeline XML (TA04)' : 'Incident Analyzer & XML Pipeline (TA04)';
       if (lead) lead.textContent = lang === 'es' ? 'Proyecto real de Llenguatge de Marques (MDS): filtra incidencias válidas y corruptas desde CSV/JSON/XML y genera un panel web.' : lang === 'it' ? 'Progetto reale di Markup Languages (MDS): filtra incidenti validi e corrotti da CSV/JSON/XML e genera una dashboard web.' : 'Real project developed for Markup Languages (MDS): separates valid vs corrupted records from CSV/JSON/XML and serves a live web dashboard.';
       if (h2) h2.textContent = lang === 'es' ? 'Probar una Línea de Log' : lang === 'it' ? 'Testa una Riga di Log' : 'Test a Log Line';
+      const h3s = document.querySelectorAll('main h3');
+      if (h3s[0]) h3s[0].textContent = lang === 'es' ? 'Vista Previa del Proyecto' : lang === 'it' ? 'Anteprima del Progetto' : 'Project Preview';
+      if (h3s[1]) h3s[1].textContent = lang === 'es' ? 'Tecnologías e Impacto' : lang === 'it' ? 'Tecnologie e Impatto' : 'Tech Stack & Impact';
+      const p2 = h3s[1] ? h3s[1].nextElementSibling : null;
+      if (p2) p2.textContent = lang === 'es' ? 'Python 3.13, XML, JSON, CSV, interfaz_web_pro.py. Validación automática y panel web de incidencias filtradas.' : lang === 'it' ? 'Python 3.13, XML, JSON, CSV, interfaz_web_pro.py. Validazione automatica e dashboard web degli incidenti.' : 'Python 3.13, XML, JSON, CSV, interfaz_web_pro.py. Automated data validation and instant web visualization of filtered vs. discarded incidents.';
+      const ghBtn = document.querySelector('main article a.btn');
+      if (ghBtn) ghBtn.textContent = lang === 'es' ? 'Abrir Web TA04 en Vivo ↗' : lang === 'it' ? 'Apri Web TA04 Live ↗' : 'Open Live TA04 Web ↗';
     } else if (p.includes('proyecto2') && h1) {
       h1.textContent = lang === 'es' ? 'Red Segura de 3 Routers y ACLs' : lang === 'it' ? 'Rete Sicura a 3 Router e ACL' : 'Hardened 3-Router Network & ACLs';
       if (lead) lead.textContent = lang === 'es' ? 'Diseñada en Cisco Packet Tracer: red segmentada con 3 routers, enlaces serie, rutas estáticas y listas de control de acceso (ACL).' : lang === 'it' ? 'Progettata in Cisco Packet Tracer: rete segmentata con 3 router, link seriali, routing statico e Access Control List (ACL).' : 'Designed and deployed in Cisco Packet Tracer: segmented corporate network with 3 routers, serial links, static routing, and ACLs.';
       if (h2) h2.textContent = lang === 'es' ? 'Probar Acceso de Paquetes' : lang === 'it' ? 'Testa Accesso Pacchetti' : 'Test Packet Access';
+      const aclBtn = document.querySelector('main button.btn');
+      if (aclBtn) aclBtn.textContent = lang === 'es' ? 'Comprobar ACL →' : lang === 'it' ? 'Verifica ACL →' : 'Run ACL Check →';
     } else if (p.includes('proyectos') && h1) {
       h1.textContent = lang === 'es' ? 'Todas las Operaciones y Proyectos' : lang === 'it' ? 'Tutte le Operazioni e Progetti' : 'All Operations & Projects';
       if (lead) lead.textContent = lang === 'es' ? 'Filtra por categoría usando JavaScript:' : lang === 'it' ? 'Filtra per categoria con JavaScript:' : 'Filter by domain using JavaScript:';
+      const fBtns = document.querySelectorAll('.filter-bar .filter-btn');
+      if (fBtns[0]) fBtns[0].textContent = lang === 'es' ? 'Todos' : lang === 'it' ? 'Tutti' : 'All';
+      if (fBtns[1]) fBtns[1].textContent = lang === 'es' ? 'Ciberseguridad / Python' : lang === 'it' ? 'Cybersecurity / Python' : 'Cybersecurity / Python';
+      if (fBtns[2]) fBtns[2].textContent = lang === 'es' ? 'Redes / Sistemas' : lang === 'it' ? 'Reti / Sistemi' : 'Networks / Systems';
     }
   }
 }
