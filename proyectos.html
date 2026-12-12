@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All Projects Archive - Noelia Jover">
+  <title>All Projects // Noelia Jover</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">SOC // NOELIA JOVER</div>
+    <nav>
+      <a href="index.html">Command Center</a>
+      <a href="proyectos.html" class="active">All Projects</a>
+      <a href="proyecto1.html">File 01</a>
+      <a href="proyecto2.html">File 02</a>
+    </nav>
+    <button id="attack-btn" class="btn-attack" onclick="toggleAttack()">SIMULATE BREACH</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <span class="tag">// FULL ARCHIVE</span>
+      <h1>All Operations &amp; Projects</h1>
+      <p>Filter by domain using JavaScript:</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProjects('ciber', this)">Cybersecurity / Python</button>
+        <button class="filter-btn" onclick="filterProjects('redes', this)">Networks / Systems</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="folder project-item" data-cat="ciber">
+          <h3>01. Incident Log Analyzer (Python/XML)</h3>
+          <p>Automated filtering and XML conversion of incident logs.</p>
+          <a href="proyecto1.html" class="btn">Open File →</a>
+        </article>
+
+        <article class="folder project-item" data-cat="redes">
+          <h3>02. Hardened 3-Router Network &amp; ACLs</h3>
+          <p>Static routing and HTTP/FTP/Telnet access control lists.</p>
+          <a href="proyecto2.html" class="btn">Open File →</a>
+        </article>
+
+        <article class="folder project-item" data-cat="redes">
+          <h3>03. SSH Tunnels &amp; Linux Hardening</h3>
+          <p>Local, reverse (-R), and JumpHost (-J) forwarding on Ubuntu Server.</p>
+        </article>
+
+        <article class="folder project-item" data-cat="ciber">
+          <h3>04. GRC Risk &amp; Compliance Audit</h3>
+          <p>Risk assessment and security compliance mapping for IT environments.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Noelia Jover Mejías · 1r ASIX Cybersecurity (ITB) |
+    <a href="https://github.com/ITB2627-JoverNoelia" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

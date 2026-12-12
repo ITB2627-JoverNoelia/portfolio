@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOC Command Center Portfolio - Noelia Jover (ASIX Cybersecurity)">
+  <meta name="author" content="Noelia Jover Mejías">
+  <title>SOC // Noelia Jover</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">SOC // NOELIA JOVER</div>
+    <nav>
+      <a href="index.html" class="active">Command Center</a>
+      <a href="proyectos.html">All Projects</a>
+      <a href="proyecto1.html">File 01</a>
+      <a href="proyecto2.html">File 02</a>
+    </nav>
+    <button id="attack-btn" class="btn-attack" onclick="toggleAttack()">SIMULATE BREACH</button>
+  </header>
+
+  <div class="status-bar">
+    <span>OPERATOR: <strong>Noelia Jover · 1r ASIX Cybersecurity (ITB)</strong></span>
+    <span id="sys-status" class="status-pill">[OK] SYSTEM SECURE · 0 VULNERABILITIES</span>
+  </div>
+
+  <main>
+    <section class="card hero-full">
+      <div class="breach-banner">⚠️ SYSTEM HACKED // UNAUTHORIZED INTRUSION DETECTED — REDCON 1 ⚠️</div>
+      <span class="tag">// 01. OPERATOR PROFILE &amp; NETWORK MAP</span>
+      <h1>Cybersecurity &amp; GRC Command Center</h1>
+      <p>Welcome to my operational portfolio.</p>
+
+      <div class="node-map">
+        <a href="index.html" class="node"><span>[00]</span>PROFILE</a>
+        <div class="node-line"></div>
+        <a href="proyecto1.html" class="node" onclick="openWithSurge(event, 'proyecto1.html', 0)"><span>[01]</span>FILE 01</a>
+        <div class="node-line"></div>
+        <a href="proyecto2.html" class="node" onclick="openWithSurge(event, 'proyecto2.html', 1)"><span>[02]</span>FILE 02</a>
+        <div class="node-line"></div>
+        <a href="proyectos.html" class="node" onclick="openWithSurge(event, 'proyectos.html', 2)"><span>[ALL]</span>ARCHIVE</a>
+      </div>
+    </section>
+
+    <article class="card">
+      <span class="tag">// 02. DECLASSIFIED FILES (FEATURED PROJECTS)</span>
+      <h2>Featured Operations</h2>
+      <div class="projects-grid">
+        <div class="folder">
+          <h3>FILE 01 // Incident Log Analyzer</h3>
+          <p>Python pipeline that parses CSV/JSON/XML incident logs and generates structured audit reports.</p>
+          <a href="proyecto1.html" class="btn" onclick="openWithSurge(event, 'proyecto1.html', 0)">Open File →</a>
+        </div>
+        <div class="folder">
+          <h3>FILE 02 // Hardened 3-Router Network</h3>
+          <p>Segmented Cisco topology using static routing, serial links, and Standard/Extended ACLs.</p>
+          <a href="proyecto2.html" class="btn" onclick="openWithSurge(event, 'proyecto2.html', 1)">Open File →</a>
+        </div>
+      </div>
+    </article>
+
+    <aside class="card">
+      <span class="tag">// 03. LIVE TELEMETRY &amp; ENCRYPTED CONTACT</span>
+      <div class="bottom-grid">
+        <div>
+          <h2>Live SOC Log</h2>
+          <div id="soc-log" class="log-box"></div>
+        </div>
+        <div>
+          <h2>Encrypted Contact (POST)</h2>
+          <form action="#" method="POST" onsubmit="handleContact(event)">
+            <label for="nombre">NAME</label>
+            <input type="text" id="nombre" name="nombre" required minlength="2" pattern="[A-Za-zÀ-ÿ\s]{2,40}" placeholder="Your name">
+
+            <label for="email">EMAIL</label>
+            <input type="email" id="email" name="email" required placeholder="you@domain.com">
+
+            <label for="mensaje">MESSAGE</label>
+            <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Type your message..."></textarea>
+
+            <button type="submit" class="btn" style="width:100%;">Send via POST →</button>
+            <p id="form-feedback" style="margin-top:10px; font-weight:600;"></p>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    © 2026 Noelia Jover Mejías · 1r ASIX Cybersecurity (ITB) |
+    <a href="https://github.com/ITB2627-JoverNoelia" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
